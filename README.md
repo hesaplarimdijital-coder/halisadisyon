@@ -4,6 +4,29 @@ Halis Erzurum Cağ Kebabı için Windows 11'de çalışan, internetsiz adisyon p
 Garson masayı açar, ürünlere tıklar, adisyonu Koddata KPS80 (80 mm termal, ESC/POS)
 yazıcıdan basar; müşteri ödeyince ödeme şeklini (Nakit, Kredi Kartı, Havale) seçip
 masayı kapatır. Yönetici gün sonunu alır, istatistikleri ve Excel raporunu görür.
+<p align="center">
+  <img src="docs/screenshots/masalar.png" width="98%" alt="Masalar ekranı: dolu masalar, basılan hesaplar, açık tutar">
+</p>
+<p align="center">
+  <img src="docs/screenshots/siparis.png" width="49%" alt="Sipariş ekranı">
+  <img src="docs/screenshots/odeme.png" width="49%" alt="Ödeme penceresi: Nakit, Kredi Kartı, Havale">
+</p>
+<p align="center">
+  <img src="docs/screenshots/gun-sonu.png" width="49%" alt="Gün sonu denetimi">
+  <img src="docs/screenshots/istatistik.png" width="49%" alt="İstatistik ekranı">
+</p>
+<p align="center">
+  <img src="docs/screenshots/adisyon-fisi.png" width="30%" alt="Yazıcıya giden işten çizilen adisyon fişi">
+</p>
+
+<sub>Ekran görüntüleri depodaki örnek veri üreticisiyle (`tools/ornekveri`) alındı; rakamlar gerçek satışları göstermez. Fiş, uçtan uca testin yakaladığı yazıcı işinden `tools/escpos2png` ile çizildi.</sub>
+
+<details>
+<summary>English summary</summary>
+
+Halis Adisyon is an offline point-of-sale program for a restaurant, running on Windows 11. A waiter opens a table, taps products and prints the bill on an 80 mm thermal printer (ESC/POS). When the guest pays, the payment method is recorded and the table closes. The manager runs end-of-day, sees statistics and exports an Excel report. It is a single Go executable with an embedded web interface, SQLite storage and automatic backups; end-of-day summaries go to WhatsApp and Google Sheets when a connection is available.
+
+</details>
 
 ## 2.2.0'da gelenler
 
@@ -207,6 +230,12 @@ Elle yapılacaksa aynı sıra izlenmeli. Eski `-wal` dosyası yerinde kalırsa v
 
 **İmza:** Program imzasız olduğu için SmartScreen uyarısı çıkar ("Ek bilgi › Yine de çalıştır"). Kod imzalama sertifikası alınırsa `signtool` ile exe ve kurulum dosyası imzalanmalı.
 
+## Nasıl geliştirildi
+
+- Dört sürüm, her biri ayrı bir PR ile: 1.0.0 (MVP 1), 2.0.0 (MVP 2, 3, 4), 2.1.0, 2.2.0.
+- Otomatik testler: `go test ./...` (70'ten fazla birim testi) ve `test/e2e` altındaki uçtan uca test (Playwright; sahte bir ağ yazıcısına karşı kurulumdan gün sonuna kadar her adımı tıklar).
+- Ürün tanımı, kararlar ve kabul testleri depo sahibine aittir; kod yapay zekâ kodlama ajanlarıyla (Claude Code) yazıldı.
+
 ## Sonraki adımlar
 
-Planlama belgesinin "Sonra · Fikir havuzu" bölümündeki maddeler (ör. H1.7 ikram/indirim) henüz yapılmadı.
+Planlanan işler açık PR'larda ve planlama belgesinin "Sonra · Fikir havuzu" bölümünde izlenir.
